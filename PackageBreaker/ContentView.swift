@@ -12,22 +12,6 @@ struct ContentView: View {
 
 	var body: some View {
 		VStack(spacing: 20) {
-			// Header
-			VStack(spacing: 8) {
-				Image("AppLogo")
-					.resizable()
-					.frame(width: 72, height: 72)
-					.shadow(color: .black.opacity(0.1), radius: 5, x: 0, y: 2)
-				Text("Package Breaker")
-					.font(.title2)
-					.fontWeight(.semibold)
-				Text("Expand macOS installer packages")
-					.font(.caption)
-					.foregroundStyle(.secondary)
-			}
-			.padding(.top)
-
-			Divider()
 
 			// File selection cards
 			VStack(spacing: 12) {
@@ -45,7 +29,7 @@ struct ContentView: View {
 					action: { pickFolder() }
 				)
 			}
-			.padding(.horizontal)
+			.padding()
 
 			// Extract button
 			Button(action: runExtract) {
@@ -100,7 +84,7 @@ struct ContentView: View {
 
 			Spacer()
 		}
-		.frame(minWidth: 480, minHeight: 480)
+		.frame(width: 480, height: 480)
 		.onDrop(of: [.fileURL], isTargeted: nil) { providers in
 			handleDrop(providers: providers)
 		}
