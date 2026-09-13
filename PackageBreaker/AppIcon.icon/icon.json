@@ -1,5 +1,9 @@
 {
   "color-space-for-untagged-svg-colors" : "display-p3",
+  "features" : [
+    "refractivity",
+    "specular-location"
+  ],
   "fill-specializations" : [
     {
       "value" : "system-light"
@@ -15,28 +19,46 @@
   ],
   "groups" : [
     {
-      "blur-material" : null,
+      "blur-material" : 0.5,
       "layers" : [
         {
-          "image-name" : "AliasBadgeIcon.png",
-          "name" : "AliasBadgeIcon",
+          "fill" : "system-light",
+          "image-name" : "1.svg",
+          "name" : "1",
           "position" : {
-            "scale" : 2,
+            "scale" : 0.5,
             "translation-in-points" : [
-              925.8,
-              -1042.8
+              24,
+              -256
+            ]
+          }
+        },
+        {
+          "fill" : "system-dark",
+          "image-name" : "Untitled.svg",
+          "name" : "Untitled",
+          "position" : {
+            "scale" : 0.5,
+            "translation-in-points" : [
+              24,
+              -256
             ]
           }
         }
       ],
+      "refractivity" : {
+        "depth" : 0.5,
+        "enabled" : true,
+        "strength" : 0
+      },
       "shadow" : {
         "kind" : "none",
         "opacity" : 0.5
       },
-      "specular" : false,
+      "specular" : true,
       "translucency" : {
-        "enabled" : false,
-        "value" : 0.25
+        "enabled" : true,
+        "value" : 0.3
       }
     },
     {
@@ -61,11 +83,16 @@
           0
         ]
       },
+      "refractivity" : {
+        "depth" : 0.5,
+        "enabled" : true,
+        "strength" : 0
+      },
       "shadow" : {
         "kind" : "neutral",
         "opacity" : 0.5
       },
-      "specular" : false,
+      "specular" : "inside",
       "translucency" : {
         "enabled" : false,
         "value" : 0.5

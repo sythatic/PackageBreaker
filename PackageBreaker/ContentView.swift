@@ -11,49 +11,54 @@ struct ContentView: View {
 	@State private var useFullExpand = true
 
 	var body: some View {
-		VStack(spacing: 20) {
-
+		VStack(spacing: 8) {
 			// File selection cards
-			VStack(spacing: 12) {
-				FileSelectionCard(
-					title: "Package File",
-					icon: "shippingbox.fill",
-					url: pkgURL,
-					action: { pickPackage() }
-				)
-
-				FileSelectionCard(
-					title: "Output Folder",
-					icon: "folder.fill",
-					url: outputURL,
-					action: { pickFolder() }
-				)
+			VStack(alignment: .leading, spacing: 8) {
+				
+					Text("Extractor")
+						.font(.subheadline)
+						.fontWeight(.medium)
+						.foregroundStyle(.secondary)
+				HStack {
+					VStack(alignment: .leading, spacing: 8) {
+						FileSelectionCard(
+							title: "Package File",
+							icon: "shippingbox.fill",
+							url: pkgURL,
+							action: { pickPackage() }
+						)
+						
+						FileSelectionCard(
+							title: "Output Folder",
+							icon: "folder.fill",
+							url: outputURL,
+							action: { pickFolder() }
+						)
+					}
+					
+					// Extract button
+					Button(action: runExtract) {
+						HStack {
+							Image(systemName: "arrow.down.doc.fill")
+							Text("Extract Package")
+								.fontWeight(.medium)
+						}
+					}
+					.buttonStyle(.glassProminent)
+					.disabled(!canExtract)
+				}
 			}
 			.padding()
-
-			// Extract button
-			Button(action: runExtract) {
-				HStack {
-					Image(systemName: "arrow.down.doc.fill")
-					Text("Expand Package")
-						.fontWeight(.medium)
-				}
-				.frame(maxWidth: .infinity)
-				.padding(.vertical, 12)
-			}
-			.buttonStyle(.borderedProminent)
-			.disabled(!canExtract)
-			.padding(.horizontal)
-
+			
+			
+		
 			// Console output
-			if !logText.isEmpty || isProcessing {
 				VStack(alignment: .leading, spacing: 8) {
 					HStack {
 						Text("Console")
-							.font(.caption)
+							.font(.subheadline)
 							.fontWeight(.medium)
 							.foregroundStyle(.secondary)
-						Spacer()
 						if isProcessing {
 							ProgressView()
 								.scaleEffect(0.7)
@@ -68,10 +73,11 @@ struct ContentView: View {
 								.frame(maxWidth: .infinity, alignment: .leading)
 								.textSelection(.enabled)
 								.id("logBottom")
+								.padding()
 						}
-						.frame(maxHeight: 200)
-						.background(Color(nsColor: .textBackgroundColor))
-						.clipShape(RoundedRectangle(cornerRadius: 8))
+						.frame(maxHeight: 128)
+						.background(.black)
+						.clipShape(RoundedRectangle(cornerRadius: 12))
 						.onChange(of: logText) {
 							withAnimation {
 								proxy.scrollTo("logBottom", anchor: .bottom)
@@ -80,11 +86,11 @@ struct ContentView: View {
 					}
 				}
 				.padding(.horizontal)
-			}
+			
 
 			Spacer()
 		}
-		.frame(width: 480, height: 480)
+		.frame(width: 500, height: 380)
 		.onDrop(of: [.fileURL], isTargeted: nil) { providers in
 			handleDrop(providers: providers)
 		}
@@ -220,17 +226,29 @@ struct ContentView: View {
 		let errorHandle = errorPipe.fileHandleForReading
 
 		Task {
-			for try await line in outputHandle.bytes.lines {
+			do {
+				for try await line in outputHandle.bytes.lines {
+					await MainActor.run {
+						log("  \(line)")
+					}
+				}
+			} catch {
 				await MainActor.run {
-					log("  \(line)")
+					log("􀁞 Failed to read output: \(error.localizedDescription)")
 				}
 			}
 		}
 
 		Task {
-			for try await line in errorHandle.bytes.lines {
+			do {
+				for try await line in errorHandle.bytes.lines {
+					await MainActor.run {
+						log("􀁞 \(line)")
+					}
+				}
+			} catch {
 				await MainActor.run {
-					log("􀁞 \(line)")
+					log("􀁞 Failed to read error output: \(error.localizedDescription)")
 				}
 			}
 		}
@@ -306,7 +324,7 @@ struct FileSelectionCard: View {
 						.lineLimit(1)
 						.truncationMode(.middle)
 				} else {
-					Text("􀁞 Not selected")
+					Text("Not selected")
 						.font(.caption)
 						.foregroundStyle(.secondary)
 				}
@@ -317,11 +335,11 @@ struct FileSelectionCard: View {
 			Button("Select") {
 				action()
 			}
-			.buttonStyle(.borderedProminent)
+			.buttonStyle(.glass)
 		}
 		.padding()
 		.background(.quinary)
-		.clipShape(RoundedRectangle(cornerRadius: 10))
+		.clipShape(RoundedRectangle(cornerRadius: 12))
 	}
 }
 

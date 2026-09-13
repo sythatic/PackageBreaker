@@ -1,7 +1,7 @@
 {
   "images" : [
     {
-      "filename" : "AppIcon-iOS-Default-128x128@2x.png",
+      "filename" : "AppIcon-iOS-Default-128@2x.png",
       "idiom" : "universal"
     },
     {
@@ -11,12 +11,8 @@
           "value" : "dark"
         }
       ],
-      "filename" : "AppIcon-iOS-Dark-128x128@2x.png",
+      "filename" : "AppIcon-iOS-Dark-128@2x.png",
       "idiom" : "universal"
-    },
-    {
-      "filename" : "AppIcon-watchOS-Default-86x86@2x.png",
-      "idiom" : "watch"
     }
   ],
   "info" : {
