@@ -14,11 +14,11 @@ struct ContentView: View {
 		VStack(spacing: 8) {
 			// File selection cards
 			VStack(alignment: .leading, spacing: 8) {
-				
-					Text("Extractor")
-						.font(.subheadline)
-						.fontWeight(.medium)
-						.foregroundStyle(.secondary)
+
+				Text("Extractor")
+					.font(.subheadline)
+					.fontWeight(.medium)
+					.foregroundStyle(.secondary)
 				HStack {
 					VStack(alignment: .leading, spacing: 8) {
 						FileSelectionCard(
@@ -27,7 +27,7 @@ struct ContentView: View {
 							url: pkgURL,
 							action: { pickPackage() }
 						)
-						
+
 						FileSelectionCard(
 							title: "Output Folder",
 							icon: "folder.fill",
@@ -35,7 +35,7 @@ struct ContentView: View {
 							action: { pickFolder() }
 						)
 					}
-					
+
 					// Extract button
 					Button(action: runExtract) {
 						HStack {
@@ -44,49 +44,46 @@ struct ContentView: View {
 								.fontWeight(.medium)
 						}
 					}
-					.buttonStyle(.glassProminent)
+					.buttonStyle(.borderedProminent)
 					.disabled(!canExtract)
 				}
 			}
 			.padding()
-			
-			
-		
-			// Console output
-				VStack(alignment: .leading, spacing: 8) {
-					HStack {
-						Text("Console")
-							.font(.subheadline)
-							.fontWeight(.medium)
-							.foregroundStyle(.secondary)
-						if isProcessing {
-							ProgressView()
-								.scaleEffect(0.7)
-								.frame(width: 16, height: 16)
-						}
-					}
 
-					ScrollViewReader { proxy in
-						ScrollView {
-							Text(logText)
-								.font(.system(.caption, design: .monospaced))
-								.frame(maxWidth: .infinity, alignment: .leading)
-								.textSelection(.enabled)
-								.id("logBottom")
-								.padding()
-						}
-						.frame(maxHeight: 128)
-						.background(.black)
-						.clipShape(RoundedRectangle(cornerRadius: 12))
-						.onChange(of: logText) {
-							withAnimation {
-								proxy.scrollTo("logBottom", anchor: .bottom)
-							}
+			// Console output
+			VStack(alignment: .leading, spacing: 8) {
+				HStack {
+					Text("Console")
+						.font(.subheadline)
+						.fontWeight(.medium)
+						.foregroundStyle(.secondary)
+					if isProcessing {
+						ProgressView()
+							.scaleEffect(0.7)
+							.frame(width: 16, height: 16)
+					}
+				}
+
+				ScrollViewReader { proxy in
+					ScrollView {
+						Text(logText)
+							.font(.system(.caption, design: .monospaced))
+							.frame(maxWidth: .infinity, alignment: .leading)
+							.textSelection(.enabled)
+							.id("logBottom")
+							.padding()
+					}
+					.frame(maxHeight: 128)
+					.background(.black)
+					.clipShape(RoundedRectangle(cornerRadius: 12))
+					.onChange(of: logText) {
+						withAnimation {
+							proxy.scrollTo("logBottom", anchor: .bottom)
 						}
 					}
 				}
-				.padding(.horizontal)
-			
+			}
+			.padding(.horizontal)
 
 			Spacer()
 		}
@@ -106,13 +103,13 @@ struct ContentView: View {
 	}
 
 	// MARK: - File Picking
-	
+
 	private func handleDrop(providers: [NSItemProvider]) -> Bool {
 		guard let provider = providers.first else { return false }
-		
+
 		_ = provider.loadObject(ofClass: URL.self) { url, error in
 			guard let url = url, error == nil else { return }
-			
+
 			DispatchQueue.main.async {
 				// Check if it's a .pkg file
 				if url.pathExtension.lowercased() == "pkg" {
@@ -123,7 +120,7 @@ struct ContentView: View {
 				}
 			}
 		}
-		
+
 		return true
 	}
 
@@ -234,7 +231,9 @@ struct ContentView: View {
 				}
 			} catch {
 				await MainActor.run {
-					log("􀁞 Failed to read output: \(error.localizedDescription)")
+					log(
+						"􀁞 Failed to read output: \(error.localizedDescription)"
+					)
 				}
 			}
 		}
@@ -248,7 +247,9 @@ struct ContentView: View {
 				}
 			} catch {
 				await MainActor.run {
-					log("􀁞 Failed to read error output: \(error.localizedDescription)")
+					log(
+						"􀁞 Failed to read error output: \(error.localizedDescription)"
+					)
 				}
 			}
 		}
@@ -335,7 +336,7 @@ struct FileSelectionCard: View {
 			Button("Select") {
 				action()
 			}
-			.buttonStyle(.glass)
+			.buttonStyle(.bordered)
 		}
 		.padding()
 		.background(.quinary)

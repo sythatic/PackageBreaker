@@ -4,19 +4,7 @@
     "refractivity",
     "specular-location"
   ],
-  "fill-specializations" : [
-    {
-      "value" : "system-light"
-    },
-    {
-      "appearance" : "dark",
-      "value" : "system-dark"
-    },
-    {
-      "idiom" : "watchOS",
-      "value" : "system-dark"
-    }
-  ],
+  "fill" : "automatic",
   "groups" : [
     {
       "blur-material" : 0.5,
@@ -46,6 +34,13 @@
           }
         }
       ],
+      "position" : {
+        "scale" : 0.95,
+        "translation-in-points" : [
+          0,
+          -48
+        ]
+      },
       "refractivity" : {
         "depth" : 0.5,
         "enabled" : true,
@@ -65,8 +60,34 @@
       "blur-material" : null,
       "layers" : [
         {
-          "image-name" : "metapackage.png",
-          "name" : "metapackage",
+          "image-name" : "Pasted 2026-12-19 at 6.33.22 AM.png",
+          "name" : "Pasted 2026-12-19 at 6.33.22 AM",
+          "opacity-specializations" : [
+            {
+              "value" : 0
+            },
+            {
+              "appearance" : "dark",
+              "value" : 1
+            }
+          ],
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              0,
+              70
+            ]
+          }
+        },
+        {
+          "image-name" : "Pasted 2026-12-19 at 6s.33.22 AM.png",
+          "name" : "Pasted 2026-12-19 at 6s.33.22 AM",
+          "opacity-specializations" : [
+            {
+              "appearance" : "dark",
+              "value" : 0
+            }
+          ],
           "position" : {
             "scale" : 1,
             "translation-in-points" : [
@@ -77,10 +98,10 @@
         }
       ],
       "position" : {
-        "scale" : 0.8,
+        "scale" : 0.82,
         "translation-in-points" : [
           0,
-          0
+          10
         ]
       },
       "refractivity" : {
